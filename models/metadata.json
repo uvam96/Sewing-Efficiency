@@ -1,0 +1,100 @@
+{
+  "trained_on": "2026-12-20",
+  "features": [
+    "team",
+    "dow",
+    "targeted_productivity",
+    "smv",
+    "wip",
+    "no_of_style_change",
+    "no_of_workers",
+    "lag1_actual",
+    "lag1_gap",
+    "roll3_actual"
+  ],
+  "threshold": 0.13,
+  "q_global": 0.261,
+  "q_team": {
+    "1": 0.1735,
+    "2": 0.4501,
+    "3": 0.3432,
+    "4": 0.1031,
+    "5": 0.4082,
+    "6": 0.2014,
+    "7": 0.2772,
+    "8": 0.3797,
+    "9": 0.302,
+    "10": 0.261,
+    "11": 0.1461,
+    "12": 0.0055
+  },
+  "interval_method": "global",
+  "alpha": 0.1,
+  "periods": {
+    "train": [
+      "2015-01-03",
+      "2015-02-10",
+      402
+    ],
+    "calibration": [
+      "2015-02-11",
+      "2015-02-22",
+      103
+    ],
+    "test": [
+      "2015-02-23",
+      "2015-03-11",
+      174
+    ]
+  },
+  "test_base_rate": 0.121,
+  "calibration_base_rate": 0.35,
+  "train_base_rate": 0.144,
+  "early_warning": {
+    "Line Risk Board classifier": {
+      "precision": 0.134,
+      "recall": 0.857,
+      "f1": 0.232,
+      "pr_auc": 0.246
+    },
+    "Baseline: flag if missed yesterday": {
+      "precision": 0.296,
+      "recall": 0.381,
+      "f1": 0.333
+    },
+    "Baseline: flag every line": {
+      "precision": 0.121,
+      "recall": 1.0,
+      "f1": 0.215
+    },
+    "Baseline: never flag (predict target)": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "regression": {
+    "Random Forest regressor": {
+      "mae": 0.052,
+      "r2": 0.445
+    },
+    "Baseline: predict target": {
+      "mae": 0.035,
+      "r2": 0.479
+    }
+  },
+  "interval_coverage": {
+    "global": {
+      "coverage": 0.977,
+      "mean_halfwidth": 0.261
+    },
+    "team": {
+      "coverage": 0.937,
+      "mean_halfwidth": 0.252
+    }
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5"
+  }
+}
